@@ -1,0 +1,23 @@
+h2. 导语
+
+资料表格模板本身的定义属性信息、权限信息、审批信息以及资料表格模板中所有字段控件的定义属性信息、权限信息、审批信息，首先是通过相关工具进行设置，后台形成统一的JSON数据格式存储，以便于前端的解析和渲染，本文档现将这些定义的属性信息、权限设置信息、审批信息进行统一说明。
+
+h2. 控件属性一览
+
+h3. 资料表格模板本身(form)
+
+|_.属性（字段）|_.类型|_.说明|
+|name|String|名称|
+|description|String|描述（备注）|
+|lock_form_nosuccess|String|若审批未成功，锁定表单，也就是另存为历史信息<br/>另存为之前，先创建一个副本，作为最新的没有锁定的表单|
+|approvals|Object[]|审批信息|
+|&nbsp;&nbsp;sponsor|String|审批发起人|
+|&nbsp;&nbsp;limit|Number|审批发起次数|
+|&nbsp;&nbsp;steps|Object[]|审批阶段配置信息|
+|&nbsp;&nbsp;&nbsp;&nbsp;actor|String|具体用户/用户角色/项目角色/其他变量|
+|&nbsp;&nbsp;&nbsp;&nbsp;actor_type|String|actory类型|
+|&nbsp;&nbsp;&nbsp;&nbsp;related_ctl_id|String|关联控件Id|
+|&nbsp;&nbsp;&nbsp;&nbsp;complete_type|String|任意一人完成即可流转|
+|&nbsp;&nbsp;&nbsp;&nbsp;can_abort|String|本阶段actors是否能终止审批|
+|&nbsp;&nbsp;&nbsp;&nbsp;order|String|排序|
+|permissions|Object[]|权限信息|
