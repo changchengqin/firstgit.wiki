@@ -66,7 +66,7 @@ h3. 数字(number)
 |type|String|控件类型|number|number|
 |label|String|标注|-|-|
 |name|String|名称(对应前端Model的name)|-|-|
-|value|String|绑定值（默认值）|-|-|
+|value|Number|绑定值（默认值）|-|-|
 |link_path|String|链接信息库中某属性的路径|-|-|
 |min|Number|最小值|-|-|
 |max|Number|最大值-|-|
@@ -85,8 +85,10 @@ h3. 单选框(radioBox)-选项比较多最好使用select下拉选择框
 |type|String|控件类型|radioBox|radioBox|
 |label|String|标注|-|-|
 |name|String|名称(对应前端Model的name)|-|-|
+|layout|String|布局|1(一列)<br/>2(二列)<br/>3(三列)<br/>0(自动布局)|1|
 |required|Boolean|是否必选|-|-|
 |allow_other_value|Boolean|是否允许其他值|-|-|
+|default_select|String|默认选择|-|-|
 |options|Object[]|单选组选项(既能手动录入，又提供一些常见的<br/>选项，后面还要做到能选择项目中的任意数据源）|-|-|
 |&nbsp;&nbsp;name|String|选项名称|-|-|
 |&nbsp;&nbsp;value|String|选项值|-|-|
@@ -97,16 +99,118 @@ h3. 单选框(radioBox)-选项比较多最好使用select下拉选择框
 
 h3. 多选框(checkBox)
 
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|checkBox|checkBox|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|layout|String|布局|1(一列)<br/>2(二列)<br/>3(三列)<br/>0(自动布局)|1|
+|min|Number|最少选择几项|-|-|
+|max|Number|最多选择几项|-|-|
+|required|Boolean|是否必选|-|-|
+|default_select|String|默认选择|-|-|
+|options|Object[]|多选组选项(既能手动录入，又提供一些常见的<br/>选项，后面还要做到能选择项目中的任意数据源）|-|-|
+|&nbsp;&nbsp;name|String|选项名称|-|-|
+|&nbsp;&nbsp;value|String|选项值|-|-|
+|&nbsp;&nbsp;img_path|String|选项图片路径|-|-|
+|&nbsp;&nbsp;order|Number|顺序|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
+
 h3. 下拉框(select)
+
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|select|select|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|placeholder|String|占位文本|-|-|
+|clearable|Boolean|单选时是否可以清空选项	|-|-|
+|multiple|Boolean|是否多选|-|-|
+|required|Boolean|是否必选|-|-|
+|default_select|String|默认选择|-|-|
+|options|Object[]|下拉框选项(既能手动录入，又提供一些常见的<br/>选项，后面还要做到能选择项目中的任意数据源）|-|-|
+|&nbsp;&nbsp;name|String|选项名称|-|-|
+|&nbsp;&nbsp;value|String|选项值|-|-|
+|&nbsp;&nbsp;img_path|String|选项图片路径|-|-|
+|&nbsp;&nbsp;order|Number|顺序|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
 
 h3. 日期(date)
 
-h3. 时间(time)
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|date|date|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|placeholder|String|占位文本|-|-|
+|genre|String|year/month/date/week/<br/>datetime/datetimerange/daterange|-|-|
+|format|String|	年 yyyy，月 MM，日 dd，<br/>小时 HH，分 mm，秒 ss|-|yyyy-MM-dd|
+|align|String|left,center,right|-|left|
+|required|Boolean|是否必选|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
+
+h3. 日期时间(dateTime)
+
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|dateTime|dateTime|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|placeholder|String|占位文本|-|-|
+|genre|String|year/month/date/week/<br/>datetime/datetimerange/daterange|-|-|
+|format|String|	年 yyyy，月 MM，日 dd，<br/>小时 HH，分 mm，秒 ss|-|yyyy-MM-dd|
+|align|String|left,center,right|-|left|
+|required|Boolean|是否必选|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
 
 h3. 附件(attachs)
 
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|attachs|attachs|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|placeholder|String|占位文本|-|-|
+|multiple|Boolean|是否可多选上传|-|-|
+|layout|String|布局|1(一列)<br/>2(二列)<br/>3(三列)<br/>0(自动布局)|1|
+|css_type|String|附件列表展现样式或样式类名|-|-|
+|select_type|String|上传控件类型|select,drag|select|
+|required|Boolean|是否必选|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
+
 h3. 图片(images)
 
-h3. 位置(location)
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|images|images|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|placeholder|String|占位文本|-|-|
+|suffix|String|文件类型后缀,使用;链接|-|-|
+|multiple|Boolean|是否可多选上传|-|-|
+|layout|String|布局|1(一列)<br/>2(二列)<br/>3(三列)<br/>0(自动布局)|1|
+|css_type|String|附件列表展现样式或样式类名|-|-|
+|select_type|String|上传控件类型|select,drag|select|
+|required|Boolean|是否必选|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
 
-h5. 开关(toggle)
+h4. 地理位置(location)
+
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|location|location|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model中的Field名称,用于VueJs绑定)|-|-|
+|value|Object|绑定值（默认值）,数据样例:<br/>{"text":"湖南省长沙市天心区城南路街道芙蓉中路144号城市之心(城南西路)",<br/>
+"X":"112.98598","Y":"28.183121"}|-|-|
+|placeholder|String|占位文本|-|-|
+|disabled|Boolean|是否禁用|-|-|
+|required|Boolean|是否必填|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
