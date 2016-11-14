@@ -20,4 +20,5 @@ h3. 资料表格模板本身(form)
 |&nbsp;&nbsp;&nbsp;&nbsp;complete_type|String|任意一人完成即可流转|
 |&nbsp;&nbsp;&nbsp;&nbsp;can_abort|String|本阶段actors是否能终止审批|
 |&nbsp;&nbsp;&nbsp;&nbsp;order|String|排序|
+|Controls|String|控件|
 |permissions|Object[]|权限信息|
