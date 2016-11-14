@@ -20,5 +20,29 @@ h3. 资料表格模板本身(form)
 |&nbsp;&nbsp;&nbsp;&nbsp;complete_type|String|任意一人完成即可流转|
 |&nbsp;&nbsp;&nbsp;&nbsp;can_abort|String|本阶段actors是否能终止审批|
 |&nbsp;&nbsp;&nbsp;&nbsp;order|String|排序|
-|Controls|String|控件|
 |permissions|Object[]|权限信息|
+|controls|Object[]|控件属性定义集合(各控件属性详细说明请看下面)|
+
+h3. 单行文本(text)
+
+h3. 多行文本(textArea)
+
+h3. 数字(number)
+
+h3. 单选框(radioBox)
+
+h3. 多选框(checkBox)
+
+h3. 下拉框(select)
+
+h3. 日期(date)
+
+h3. 时间(time)
+
+h3. 附件(attachs)
+
+h3. 图片(images)
+
+h3. 位置(location)
+
+h5. 开关(toggle)
