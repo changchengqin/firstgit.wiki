@@ -2,34 +2,98 @@ h2. 导语
 
 资料表格模板本身的定义属性信息、权限信息、审批信息以及资料表格模板中所有字段控件的定义属性信息、权限信息、审批信息，首先是通过相关工具进行设置，后台形成统一的JSON数据格式存储，以便于前端的解析和渲染，本文档现将这些定义的属性信息、权限设置信息、审批信息进行统一说明。
 
-h2. 控件属性一览
+h2. 控件属性一览（随时扩充）
 
 h3. 资料表格模板本身(form)
 
-|_.属性（字段）|_.类型|_.说明|
-|name|String|名称|
-|description|String|描述（备注）|
-|lock_form_nosuccess|String|若审批未成功，锁定表单，也就是另存为历史信息<br/>另存为之前，先创建一个副本，作为最新的没有锁定的表单|
-|approvals|Object[]|审批信息|
-|&nbsp;&nbsp;sponsor|String|审批发起人|
-|&nbsp;&nbsp;limit|Number|审批发起次数|
-|&nbsp;&nbsp;steps|Object[]|审批阶段配置信息|
-|&nbsp;&nbsp;&nbsp;&nbsp;actor|String|具体用户/用户角色/项目角色/其他变量|
-|&nbsp;&nbsp;&nbsp;&nbsp;actor_type|String|actory类型|
-|&nbsp;&nbsp;&nbsp;&nbsp;related_ctl_id|String|关联控件Id|
-|&nbsp;&nbsp;&nbsp;&nbsp;complete_type|String|任意一人完成即可流转|
-|&nbsp;&nbsp;&nbsp;&nbsp;can_abort|String|本阶段actors是否能终止审批|
-|&nbsp;&nbsp;&nbsp;&nbsp;order|String|排序|
-|permissions|Object[]|权限信息|
-|controls|Object[]|控件属性定义集合(各控件属性详细说明请看下面)|
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|name|String|名称|-|-|
+|ver|Number|版本(1/2/3/4...)|-|-|
+|desc|String|描述（备注）|-|-|
+|lock_form_nosuccess|String|若审批未成功，锁定表单，也就是另存为历史信息<br/>另存为之前，先创建一个副本，作为最新的没有锁定的表单|-|-|
+|approvals|Object[]|审批信息|-|-|
+|&nbsp;&nbsp;sponsor|String|审批发起人|-|-|
+|&nbsp;&nbsp;limit|Number|审批发起次数|-|-|
+|&nbsp;&nbsp;steps|Object[]|审批阶段配置信息|-|-|
+|&nbsp;&nbsp;&nbsp;&nbsp;actor|String|具体用户/用户角色/项目角色/其他变量|-|-|
+|&nbsp;&nbsp;&nbsp;&nbsp;actor_type|String|actor类型|-|-|
+|&nbsp;&nbsp;&nbsp;&nbsp;related_ctl_ids|String[]|关联控件Id(审批完成，可为对应控件设置值，<br/>比如日期，签名等等)|-|-|
+|&nbsp;&nbsp;&nbsp;&nbsp;complete_type|String|任意一人完成即可流转|-|-|
+|&nbsp;&nbsp;&nbsp;&nbsp;can_abort|String|本阶段actors是否能终止审批|-|-|
+|&nbsp;&nbsp;&nbsp;&nbsp;order|String|排序|-|-|
+|permissions|Object[]|权限信息|-|-|
+|controls|Object[]|控件属性定义集合(各控件属性详细说明请看下面)|-|-|
 
 h3. 单行文本(text)
 
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|text|text|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model中的Field名称,用于VueJs绑定)|-|-|
+|value|String|绑定值（默认值）|-|-|
+|link_path|String|链接信息库中某属性的路径|-|-|
+|min|Number|最小输入长度|-|-|
+|max|Number|最大输入长度|-|-|
+|placeholder|String|占位文本|-|-|
+|icon|String|尾部图标|-|-|
+|disabled|Boolean|是否禁用|-|-|
+|required|Boolean|是否必填|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
+
 h3. 多行文本(textArea)
+
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|textArea|textArea|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|value|String|绑定值（默认值）|-|-|
+|link_path|String|链接信息库中某属性的路径|-|-|
+|rows|Number|行号|-|2|
+|max|Number|最大行数-|-|
+|placeholder|String|占位文本|-|-|
+|disabled|Boolean|是否禁用|-|-|
+|required|Boolean|是否必填|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
 
 h3. 数字(number)
 
-h3. 单选框(radioBox)
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|number|number|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|value|String|绑定值（默认值）|-|-|
+|link_path|String|链接信息库中某属性的路径|-|-|
+|min|Number|最小值|-|-|
+|max|Number|最大值-|-|
+|step|Number|计数器步长|-|-|
+|digit|Number|小数位|-|-|
+|placeholder|String|占位文本|-|-|
+|disabled|Boolean|是否禁用|-|-|
+|required|Boolean|是否必填|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
+
+h3. 单选框(radioBox)-选项比较多最好使用select下拉选择框
+
+|_.属性（字段）|_.类型|_.说明|_.可选值|_.默认值|
+|id|String|模板控件唯一标识(采用无连接符号大写的GUID)|-|-|
+|type|String|控件类型|radioBox|radioBox|
+|label|String|标注|-|-|
+|name|String|名称(对应前端Model的name)|-|-|
+|required|Boolean|是否必选|-|-|
+|allow_other_value|Boolean|是否允许其他值|-|-|
+|options|Object[]|单选组选项(既能手动录入，又提供一些常见的<br/>选项，后面还要做到能选择项目中的任意数据源）|-|-|
+|&nbsp;&nbsp;name|String|选项名称|-|-|
+|&nbsp;&nbsp;value|String|选项值|-|-|
+|&nbsp;&nbsp;img_path|String|选项图片路径|-|-|
+|&nbsp;&nbsp;order|Number|顺序|-|-|
+|permissions|Object[]|权限信息|-|-|
+|desc|String|描述（备注）|-|-|
 
 h3. 多选框(checkBox)
 
